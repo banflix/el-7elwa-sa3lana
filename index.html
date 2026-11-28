@@ -166,7 +166,7 @@
       { emoji: "🏆", text: "Even on your worst day, you're still effortlessly funnier than 99% of the people you know." },
       { emoji: "🐙", text: "e5taboot 3am y2ta3 el share3 m3 mrto 2ala hata edek hate edek hate edek hata edek" },
       { emoji: "🛌", text: "You do not have to fix your whole life tonight. Just survive today and go to sleep." },
-      { emoji: "🦴", text: "fee doctor 3azmeye w docotor 3az5amseen" },
+      { emoji: "🦴", text: "fee doctor 3admeye w docotor 3ad5amseen" },
       { emoji: "👴", text: "mara 3ajooz 3ndo zahaymar d7k d7k nse temo maftoo7 " },
       { emoji: "🥖", text: "mara wa7ed 7at 5bze t7t m5adeto mshan tshb3 noom" }
     ];
@@ -177,23 +177,38 @@
     const cardBox = document.getElementById("cardBox");
     const counterEl = document.getElementById("counter");
 
-    let lastIndex = -1;
+    let deck = [];
+    let lastShown = null;
     let taps = 0;
+
+    function refillDeck() {
+      deck = [...items];
+      // Fisher-Yates shuffle
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      // Prevent back-to-back repeat when the deck reshuffles
+      if (lastShown && deck[deck.length - 1].text === lastShown.text) {
+        [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+      }
+    }
 
     btn.addEventListener("click", (e) => {
       taps++;
       counterEl.textContent = `Taps: ${taps}`;
 
-      let randomIndex;
-      do {
-        randomIndex = Math.floor(Math.random() * items.length);
-      } while (randomIndex === lastIndex);
-      lastIndex = randomIndex;
+      if (deck.length === 0) {
+        refillDeck();
+      }
+
+      const nextItem = deck.pop();
+      lastShown = nextItem;
 
       cardBox.style.transform = "scale(0.97)";
       setTimeout(() => {
-        emojiEl.textContent = items[randomIndex].emoji;
-        msgEl.textContent = items[randomIndex].text;
+        emojiEl.textContent = nextItem.emoji;
+        msgEl.textContent = nextItem.text;
         cardBox.style.transform = "scale(1)";
       }, 100);
 
