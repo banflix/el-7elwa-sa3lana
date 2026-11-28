@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emergency Distraction</title>
+  <title>Kabsit Rawa2an 🌿</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,11 +13,19 @@
     }
 
     body {
-      background-color: #14110f;
-      background-image: 
-        radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
-      color: #f8f5f0;
+      background-color: #141210;
+      /* Subtle Damascene courtyard glow + warm gold & jasmine light */
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(234, 179, 8, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 12px
+        );
+      color: #faf6f0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -31,66 +39,92 @@
     .container {
       max-width: 440px;
       width: 100%;
-      background: #1f1a17;
-      border: 1px solid #3b3129;
-      border-radius: 26px;
-      padding: 32px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background: #1e1a17;
+      border: 2px solid #463a2e;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
       position: relative;
       z-index: 2;
     }
 
+    /* Classic Damascene Ablaq (alternating black & cream stone) top & bottom trim */
+    .ablaq-bar {
+      height: 14px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #f5ebd6 0px,
+        #f5ebd6 24px,
+        #181512 24px,
+        #181512 48px
+      );
+      border-bottom: 1px solid #463a2e;
+    }
+
+    .ablaq-bar.bottom {
+      border-bottom: none;
+      border-top: 1px solid #463a2e;
+    }
+
+    .inner {
+      padding: 28px 24px 26px;
+    }
+
     .badge {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fbbf24;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(245, 158, 11, 0.28);
+      margin-bottom: 14px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     h1 {
-      font-size: 24px;
-      margin-bottom: 8px;
+      font-size: 25px;
+      margin-bottom: 6px;
       font-weight: 800;
-      color: #fffbeb;
+      color: #fef3c7;
     }
 
     .subtitle {
       font-size: 14px;
-      color: #b0a496;
-      margin-bottom: 28px;
+      color: #b8aa99;
+      margin-bottom: 24px;
     }
 
+    /* Arched Beit Shami window card */
     .card-box {
-      background: #161210;
-      border: 1.5px dashed #4a3d31;
-      border-radius: 18px;
-      padding: 26px 20px;
-      min-height: 155px;
+      background: #14110f;
+      border: 2px dashed #574738;
+      border-radius: 90px 90px 20px 20px;
+      padding: 34px 22px 26px;
+      min-height: 185px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       margin-bottom: 24px;
       transition: transform 0.15s ease, border-color 0.2s ease;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.5);
     }
 
     .emoji {
-      font-size: 42px;
+      font-size: 44px;
       margin-bottom: 12px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
     }
 
     .message {
       font-size: 17px;
       line-height: 1.55;
       font-weight: 500;
-      color: #fef3c7;
+      color: #fffbeb;
     }
 
     button.main-btn {
@@ -99,12 +133,12 @@
       font-size: 16px;
       font-weight: 800;
       color: #14110f;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #34d399 100%);
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #34d399 100%);
       border: none;
-      border-radius: 14px;
+      border-radius: 16px;
       cursor: pointer;
       transition: transform 0.1s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
     }
 
     button.main-btn:active {
@@ -114,13 +148,14 @@
     .counter {
       margin-top: 14px;
       font-size: 12px;
-      color: #877b6e;
+      color: #8f8273;
+      font-weight: 600;
     }
 
     .particle {
       position: fixed;
       pointer-events: none;
-      font-size: 20px;
+      font-size: 22px;
       animation: floatUp 1.1s ease-out forwards;
       z-index: 10;
     }
@@ -128,11 +163,11 @@
     @keyframes floatUp {
       0% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0) scale(1) rotate(0deg);
       }
       100% {
         opacity: 0;
-        transform: translateY(-110px) scale(1.3);
+        transform: translateY(-115px) scale(1.35) rotate(15deg);
       }
     }
   </style>
@@ -140,19 +175,23 @@
 <body>
 
   <div class="container">
-    <div class="badge">🌿 Zero Brainpower Required</div>
-    <h1>Certified Bad-Mood Distractor</h1>
-    <p class="subtitle">No thinking. No replying. Just press the button.</p>
+    <div class="ablaq-bar"></div>
+    <div class="inner">
+      <div class="badge">🌼 100% Yasmin & Zero Stress</div>
+      <h1>Kabsit Rawa2an 🫖</h1>
+      <p class="subtitle">Bala tafkeer, bala rad.. bas ekbese el zer</p>
 
-    <div class="card-box" id="cardBox">
-      <div class="emoji" id="emoji">🦥</div>
-      <div class="message" id="message">
-        Official notice: You are legally allowed to do absolutely nothing today without feeling guilty.
+      <div class="card-box" id="cardBox">
+        <div class="emoji" id="emoji">🦥</div>
+        <div class="message" id="message">
+          Official notice: You are legally allowed to do absolutely nothing today without feeling guilty.
+        </div>
       </div>
-    </div>
 
-    <button class="main-btn" id="boostBtn">Next Stupid Fact / Pep Talk</button>
-    <div class="counter" id="counter">Taps: 0</div>
+      <button class="main-btn" id="boostBtn">Hat Elly Ba3do 😂</button>
+      <div class="counter" id="counter">Kabsat: 0</div>
+    </div>
+    <div class="ablaq-bar bottom"></div>
   </div>
 
   <script>
@@ -183,12 +222,10 @@
 
     function refillDeck() {
       deck = [...items];
-      // Fisher-Yates shuffle
       for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
       }
-      // Prevent back-to-back repeat when the deck reshuffles
       if (lastShown && deck[deck.length - 1].text === lastShown.text) {
         [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
       }
@@ -196,7 +233,7 @@
 
     btn.addEventListener("click", (e) => {
       taps++;
-      counterEl.textContent = `Taps: ${taps}`;
+      counterEl.textContent = `Kabsat: ${taps}`;
 
       if (deck.length === 0) {
         refillDeck();
@@ -216,7 +253,7 @@
     });
 
     function spawnParticles(x, y) {
-      const icons = ["😂", "🌿", "✨", "🔥", "⭐"];
+      const icons = ["🌼", "🫖", "😂", "🥙", "🌿"];
       for (let i = 0; i < 6; i++) {
         const p = document.createElement("div");
         p.className = "particle";
