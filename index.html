@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emergency Mood Booster</title>
+  <title>Emergency Distraction</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +13,7 @@
     }
 
     body {
-      background-color: #121216;
+      background-color: #111115;
       color: #f4f4f6;
       min-height: 100vh;
       display: flex;
@@ -28,8 +28,8 @@
     .container {
       max-width: 440px;
       width: 100%;
-      background: #1c1c24;
-      border: 1px solid #2e2e3a;
+      background: #1b1b22;
+      border: 1px solid #2d2d39;
       border-radius: 24px;
       padding: 32px 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
@@ -39,8 +39,8 @@
 
     .badge {
       display: inline-block;
-      background: rgba(255, 107, 129, 0.15);
-      color: #ff6b81;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 1px;
@@ -63,11 +63,11 @@
     }
 
     .card-box {
-      background: #14141a;
+      background: #131318;
       border: 1px dashed #383847;
       border-radius: 16px;
       padding: 24px 18px;
-      min-height: 140px;
+      min-height: 145px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -77,7 +77,7 @@
     }
 
     .emoji {
-      font-size: 38px;
+      font-size: 40px;
       margin-bottom: 12px;
     }
 
@@ -93,13 +93,13 @@
       padding: 16px;
       font-size: 16px;
       font-weight: 700;
-      color: #121216;
-      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      color: #111115;
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
       border: none;
       border-radius: 14px;
       cursor: pointer;
       transition: transform 0.1s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 20px rgba(255, 117, 140, 0.3);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
     }
 
     button.main-btn:active {
@@ -112,30 +112,11 @@
       color: #6c6c80;
     }
 
-    .coupon {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid #2a2a36;
-      font-size: 13px;
-      color: #a0a0b5;
-    }
-
-    .coupon span {
-      display: block;
-      margin-top: 6px;
-      background: #252530;
-      padding: 10px;
-      border-radius: 10px;
-      color: #ffd166;
-      font-weight: 600;
-      border: 1px solid #3c3c4d;
-    }
-
     .particle {
       position: fixed;
       pointer-events: none;
       font-size: 20px;
-      animation: floatUp 1.2s ease-out forwards;
+      animation: floatUp 1.1s ease-out forwards;
       z-index: 10;
     }
 
@@ -146,7 +127,7 @@
       }
       100% {
         opacity: 0;
-        transform: translateY(-120px) scale(1.4);
+        transform: translateY(-110px) scale(1.3);
       }
     }
   </style>
@@ -155,38 +136,34 @@
 
   <div class="container">
     <div class="badge">Zero Brainpower Required</div>
-    <h1>Certified Sadness Distractor</h1>
-    <p class="subtitle">No replying required. Just aggressively tap the button.</p>
+    <h1>Certified Bad-Mood Distractor</h1>
+    <p class="subtitle">No thinking. No replying. Just press the button.</p>
 
     <div class="card-box" id="cardBox">
       <div class="emoji" id="emoji">🦥</div>
       <div class="message" id="message">
-        Official notice: You are legally allowed to rot in bed today without feeling guilty.
+        Official notice: You are legally allowed to do absolutely nothing today without feeling guilty.
       </div>
     </div>
 
-    <button class="main-btn" id="boostBtn">Dispense Dopamine ✨</button>
+    <button class="main-btn" id="boostBtn">Next Stupid Fact / Pep Talk</button>
     <div class="counter" id="counter">Taps: 0</div>
-
-    <div class="coupon">
-      Screenshot this to redeem anytime:
-      <span>🎟️ 1x Free Food / Coffee Delivery (No Questions Asked)</span>
-    </div>
   </div>
 
   <script>
-    // Edit or add your own inside jokes in this list!
     const items = [
-      { emoji: "🧠", text: "Reminder: Your brain is currently being a dramatic liar. Don't listen to it." },
-      { emoji: "💧", text: "Hydration check. Take one sip of water so you aren't a depressed raisin." },
-      { emoji: "🏆", text: "Even on your worst day, you're still effortlessly cooler than 99% of the population." },
-      { emoji: "🐸", text: "If life gets too hard, we can always fake our deaths and become swamp frogs." },
-      { emoji: "🔋", text: "Social battery at 1%? Good. Stay offline, ignore everyone, including me if you want." },
-      { emoji: "🍟", text: "Scientific fact: 84% of sadness can be temporarily solved by crispy fries." },
-      { emoji: "🫂", text: "Sending a wireless forehead kiss. Please stand by while it downloads..." },
-      { emoji: "🧸", text: "You don't have to fix your whole life tonight. Just survive today and go to sleep." },
-      { emoji: "👑", text: "Breaking news: Local legend still undefeated despite having a rough week." },
-      { emoji: "🚑", text: "If you need me to fight someone or order you snacks, just send one single emoji." }
+      { emoji: "🧠", text: "Reminder: Your brain is currently being a dramatic liar. Do not believe its propaganda." },
+      { emoji: "💧", text: "Hydration check. Go drink one sip of water so you aren't a depressed raisin." },
+      { emoji: "🐸", text: "Backup plan: If adulthood gets too annoying, we fake our deaths and become swamp frogs." },
+      { emoji: "🔋", text: "Social battery at 1%? Good. Stay offline and ignore everybody. Including me." },
+      { emoji: "🦦", text: "Fun fact: Sea otters hold hands while sleeping so they don't float away. You can't even hold your life together today and that's totally fine." },
+      { emoji: "🍟", text: "Peer-reviewed study: 87% of bad moods are just hunger in disguise." },
+      { emoji: "🏆", text: "Even on your worst day, you're still effortlessly funnier than 99% of the people you know." },
+      { emoji: "🐧", text: "Fun fact: Penguins propose to each other by giving a cool pebble. Lower your standards to penguin level today." },
+      { emoji: "🛌", text: "You do not have to fix your whole life tonight. Just survive today and go to sleep." },
+      { emoji: "🚨", text: "Breaking news: Local legend still undefeated despite having a rough week." },
+      { emoji: "🐄", text: "Fun fact: Cows have best friends and get stressed when separated. Basically you right now." },
+      { emoji: "👻", text: "If you need to ghost the entire planet for 24 hours, consider this your official hall pass." }
     ];
 
     const btn = document.getElementById("boostBtn");
@@ -202,14 +179,12 @@
       taps++;
       counterEl.textContent = `Taps: ${taps}`;
 
-      // Pick a random item different from the previous one
       let randomIndex;
       do {
         randomIndex = Math.floor(Math.random() * items.length);
       } while (randomIndex === lastIndex);
       lastIndex = randomIndex;
 
-      // Subtle bounce animation
       cardBox.style.transform = "scale(0.97)";
       setTimeout(() => {
         emojiEl.textContent = items[randomIndex].emoji;
@@ -217,12 +192,11 @@
         cardBox.style.transform = "scale(1)";
       }, 100);
 
-      // Spawn floating emojis
       spawnParticles(e.clientX, e.clientY);
     });
 
     function spawnParticles(x, y) {
-      const icons = ["✨", "💖", "🍟", "🫂", "⭐"];
+      const icons = ["✨", "⚡", "🐸", "🔥", "⭐"];
       for (let i = 0; i < 6; i++) {
         const p = document.createElement("div");
         p.className = "particle";
@@ -232,7 +206,7 @@
         p.style.left = `${(x || window.innerWidth / 2) + offsetX}px`;
         p.style.top = `${(y || window.innerHeight / 2) + offsetY}px`;
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 1200);
+        setTimeout(() => p.remove(), 1100);
       }
     }
   </script>
